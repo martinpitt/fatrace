@@ -223,7 +223,7 @@ class FatraceTests(unittest.TestCase):
         orig = self.tmp_path / "orig"
         orig.write_text("hello")
         link = self.tmp_path / "link"
-        link.hardlink_to(orig)
+        os.link(orig, link)
 
         f = FatraceRunner(["--current-mount", "-s", "2"])
         slow_exe(["head", str(orig)], stdout=subprocess.DEVNULL)
