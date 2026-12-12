@@ -50,6 +50,14 @@
 
 #include "event.h"
 
+/* musl's <sys/fanotify.h> does not have these; values from <linux/fanotify.h> */
+#ifndef FAN_REPORT_TARGET_FID
+#define FAN_REPORT_TARGET_FID 0x00001000
+#endif
+#ifndef FAN_REPORT_DFID_NAME_TARGET
+#define FAN_REPORT_DFID_NAME_TARGET (FAN_REPORT_DFID_NAME | FAN_REPORT_FID | FAN_REPORT_TARGET_FID)
+#endif
+
 #define BUFSIZE 256*1024
 
 #define DEBUG 0
