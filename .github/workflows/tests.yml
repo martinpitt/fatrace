@@ -39,6 +39,7 @@ jobs:
           - docker.io/amd64/debian:sid
           - registry.fedoraproject.org/fedora:latest
           - registry.fedoraproject.org/fedora:rawhide
+          - docker.io/alpine
 
     steps:
       - name: Clone repository

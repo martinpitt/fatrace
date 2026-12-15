@@ -16,6 +16,9 @@ cd /tmp/src
 if type apt >/dev/null 2>&1; then
     apt-get update
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gcc libc-dev make python3 btrfs-progs e2fsprogs
+elif type apk >/dev/null 2>&1; then
+    # busybox provides the other tools; its mount fails to loop mount test images
+    apk add --no-cache gcc musl-dev make python3 bash findmnt runuser mount umount btrfs-progs e2fsprogs
 else
     dnf install -y gcc glibc-devel make python3 util-linux btrfs-progs e2fsprogs
 fi
